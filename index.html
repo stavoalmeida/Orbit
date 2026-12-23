@@ -1687,10 +1687,10 @@
       color: var(--text-secondary);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      padding: 3px 9px;
-      border-radius: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
       cursor: pointer;
-      transition: opacity 0.15s, border-color 0.15s, color 0.15s;
+      transition: background 0.22s var(--ease-liquid), border-color 0.22s var(--ease-liquid), color 0.22s var(--ease-liquid), transform 0.24s var(--ease-droplet);
     }
 
     .hchart-legend-btn:hover {
@@ -1698,9 +1698,15 @@
       color: var(--text-primary);
     }
 
-    .hchart-legend-btn.inactive {
-      opacity: 0.35;
-      text-decoration: line-through;
+    .hchart-legend-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hchart-legend-btn.active {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+      border-color: var(--chip-color, #60a5fa);
+      box-shadow: inset 0 0 0 1px var(--chip-color, rgba(96, 165, 250, 0.35));
     }
 
     .hrank-list {
@@ -2614,7 +2620,7 @@
       hstatsMode: 'grafico',
       hchartPeriod: 'dias',
       hrankScope: 'mes',
-      hiddenChartHobbies: [],
+      hchartHobbyId: null,
       newHobbyColor: null,
       hobbySugIdx: 0
     };
@@ -3953,45 +3959,54 @@
         return;
       }
 
-      // Remove ids obsoletos do filtro de legenda
+      // Valida filtro de hobby selecionado
       const validIds = new Set(state.hobbies.map(h => h.id));
-      uiState.hiddenChartHobbies = (uiState.hiddenChartHobbies || []).filter(id => validIds.has(id));
+      if (uiState.hchartHobbyId && !validIds.has(uiState.hchartHobbyId)) {
+        uiState.hchartHobbyId = null;
+      }
+
+      const selectedHobby = uiState.hchartHobbyId
+        ? state.hobbies.find(h => h.id === uiState.hchartHobbyId)
+        : null;
+      const lineColor = selectedHobby ? selectedHobby.cor : '#3b82f6';
+      const isDays = uiState.hchartPeriod === 'dias';
 
       const labels = [];
-      const seriesMap = {};
-      state.hobbies.forEach(h => { seriesMap[h.id] = []; });
+      const values = [];
+      const details = []; // hobbies feitos em cada ponto (para tooltip)
 
       const ref = new Date();
       ref.setHours(0, 0, 0, 0);
 
-      if (uiState.hchartPeriod === 'dias') {
-        subtitleEl.textContent = 'Janela móvel (7 dias)';
+      if (isDays) {
+        subtitleEl.textContent = selectedHobby
+          ? `${selectedHobby.titulo} · últimos 30 dias`
+          : 'Total de hobbies por dia (30 dias)';
         const totalDias = 30;
         for (let i = totalDias - 1; i >= 0; i--) {
-          const diaFim = addDays(ref, -i);
+          const dia = addDays(ref, -i);
+          const chave = toISO(dia);
           labels.push({
-            short: diaFim.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
-            full: diaFim.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })
+            short: dia.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
+            full: dia.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' })
           });
 
-          const contagemJanela = {};
-          state.hobbies.forEach(h => { contagemJanela[h.id] = 0; });
-
-          for (let j = 0; j < 7; j++) {
-            const dCheck = toISO(addDays(diaFim, -j));
-            const logs = state.hobbyLogs[dCheck] || [];
-            logs.forEach(id => {
-              if (contagemJanela[id] !== undefined) contagemJanela[id]++;
-            });
+          const idsDoDia = (state.hobbyLogs[chave] || []).filter(id => validIds.has(id));
+          if (selectedHobby) {
+            const feito = idsDoDia.includes(selectedHobby.id);
+            values.push(feito ? 1 : 0);
+            details.push(feito ? [selectedHobby] : []);
+          } else {
+            const hobbiesDoDia = idsDoDia.map(id => state.hobbies.find(h => h.id === id)).filter(Boolean);
+            values.push(hobbiesDoDia.length);
+            details.push(hobbiesDoDia);
           }
-
-          state.hobbies.forEach(h => {
-            seriesMap[h.id].push(contagemJanela[h.id]);
-          });
         }
       } else {
         const numMeses = uiState.hchartPeriod === '6m' ? 6 : 12;
-        subtitleEl.textContent = `Total de dias praticados por mês (${numMeses} meses)`;
+        subtitleEl.textContent = selectedHobby
+          ? `${selectedHobby.titulo} · dias/mês (${numMeses}m)`
+          : `Total de check-ins/mês (${numMeses}m)`;
         const baseAno = ref.getFullYear();
         const baseMes = ref.getMonth();
 
@@ -4004,61 +4019,86 @@
             full: formatMonthYear(dMes)
           });
 
-          const contagemMes = {};
-          state.hobbies.forEach(h => { contagemMes[h.id] = 0; });
+          let totalMes = 0;
+          const contagemPorHobby = {};
 
           Object.keys(state.hobbyLogs || {}).forEach(chaveData => {
-            if (chaveData.startsWith(prefixo)) {
-              (state.hobbyLogs[chaveData] || []).forEach(id => {
-                if (contagemMes[id] !== undefined) contagemMes[id]++;
+            if (!chaveData.startsWith(prefixo)) return;
+            const ids = (state.hobbyLogs[chaveData] || []).filter(id => validIds.has(id));
+            if (selectedHobby) {
+              if (ids.includes(selectedHobby.id)) totalMes++;
+            } else {
+              ids.forEach(id => {
+                totalMes++;
+                contagemPorHobby[id] = (contagemPorHobby[id] || 0) + 1;
               });
             }
           });
 
-          state.hobbies.forEach(h => {
-            seriesMap[h.id].push(contagemMes[h.id]);
-          });
+          values.push(totalMes);
+          if (selectedHobby) {
+            details.push(totalMes > 0 ? [{ ...selectedHobby, _count: totalMes }] : []);
+          } else {
+            const lista = Object.keys(contagemPorHobby)
+              .map(id => {
+                const h = state.hobbies.find(x => x.id === id);
+                return h ? { ...h, _count: contagemPorHobby[id] } : null;
+              })
+              .filter(Boolean)
+              .sort((a, b) => b._count - a._count);
+            details.push(lista);
+          }
         }
       }
 
-      const visibleHobbies = state.hobbies.filter(h => !uiState.hiddenChartHobbies.includes(h.id));
-      let maxVal = 1;
-      visibleHobbies.forEach(h => {
-        seriesMap[h.id].forEach(v => { if (v > maxVal) maxVal = v; });
-      });
-
-      if (uiState.hchartPeriod === 'dias') {
-        maxVal = Math.max(4, Math.min(7, Math.ceil(maxVal)));
+      const rawMax = Math.max(0, ...values);
+      let maxVal;
+      if (isDays && selectedHobby) {
+        maxVal = 1;
+      } else if (isDays) {
+        maxVal = Math.max(3, Math.ceil(rawMax));
       } else {
-        maxVal = Math.max(4, Math.ceil(maxVal / 2) * 2);
+        maxVal = Math.max(4, Math.ceil(rawMax / 2) * 2);
       }
 
       const W = 620;
-      const H = 230;
+      const H = 220;
       const padL = 32;
       const padR = 16;
-      const padT = 16;
+      const padT = 18;
       const padB = 30;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
+      const baseLineY = padT + plotH;
       const n = labels.length;
 
       const xAt = (idx) => n <= 1 ? padL + plotW / 2 : padL + (idx / (n - 1)) * plotW;
       const yAt = (val) => padT + plotH - (val / maxVal) * plotH;
 
-      // Grid horizontal e ticks Y
+      // Grid horizontal e ticks Y inteiros
       let gridSvg = '';
-      const ySteps = Math.min(4, maxVal);
-      for (let s = 0; s <= ySteps; s++) {
-        const val = Math.round((maxVal / ySteps) * s);
-        const y = yAt(val);
-        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(139,148,158,0.16)" stroke-dasharray="${s === 0 ? '' : '3,3'}" />`;
-        gridSvg += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#9ba4ae" font-size="10" font-family="JetBrains Mono, monospace">${val}</text>`;
+      if (isDays && selectedHobby) {
+        [0, 1].forEach(val => {
+          const y = yAt(val);
+          gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(139,148,158,0.16)" stroke-dasharray="${val === 0 ? '' : '3,3'}" />`;
+          gridSvg += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#9ba4ae" font-size="10" font-family="JetBrains Mono, monospace">${val === 1 ? 'Sim' : 'Não'}</text>`;
+        });
+      } else {
+        const ySteps = Math.min(4, maxVal);
+        const usedTicks = new Set();
+        for (let s = 0; s <= ySteps; s++) {
+          const val = Math.round((maxVal / ySteps) * s);
+          if (usedTicks.has(val)) continue;
+          usedTicks.add(val);
+          const y = yAt(val);
+          gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(139,148,158,0.16)" stroke-dasharray="${val === 0 ? '' : '3,3'}" />`;
+          gridSvg += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#9ba4ae" font-size="10" font-family="JetBrains Mono, monospace">${val}</text>`;
+        }
       }
 
       // Labels X espaçados
       let xLabelsSvg = '';
-      const maxXLabels = uiState.hchartPeriod === 'dias' ? 6 : n;
+      const maxXLabels = isDays ? 6 : n;
       const stepX = Math.max(1, Math.ceil((n - 1) / Math.max(1, maxXLabels - 1)));
       for (let i = 0; i < n; i++) {
         if (i === 0 || i === n - 1 || i % stepX === 0) {
@@ -4068,42 +4108,46 @@
         }
       }
 
-      // Linhas suaves (Catmull-Rom / quadratic fallback simples)
-      let linesSvg = '';
-      visibleHobbies.forEach(h => {
-        const vals = seriesMap[h.id];
-        if (!vals.length) return;
-        const pts = vals.map((v, i) => ({ x: xAt(i), y: yAt(v) }));
-
-        let dPath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      // Curva única com área preenchida em gradiente suave
+      const pts = values.map((v, i) => ({ x: xAt(i), y: yAt(v), v }));
+      let linePath = '';
+      let areaPath = '';
+      if (pts.length > 0) {
+        linePath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
         for (let i = 1; i < pts.length; i++) {
           const prev = pts[i - 1];
           const curr = pts[i];
           const cx = ((prev.x + curr.x) / 2).toFixed(1);
-          dPath += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+          linePath += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
         }
+        areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${baseLineY.toFixed(1)} L ${pts[0].x.toFixed(1)} ${baseLineY.toFixed(1)} Z`;
+      }
 
-        linesSvg += `<path d="${dPath}" fill="none" stroke="${h.cor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />`;
-
-        // Pontos visíveis (sem poluir no modo 30 dias)
-        const showAllDots = uiState.hchartPeriod !== 'dias';
-        pts.forEach((p, idx) => {
-          if (showAllDots || idx === pts.length - 1) {
-            linesSvg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${showAllDots ? 3.2 : 3.5}" fill="${h.cor}" stroke="#0d1117" stroke-width="1.4" />`;
-          }
-        });
+      const gradId = 'hchartAreaGrad';
+      let dotsSvg = '';
+      pts.forEach((p, idx) => {
+        if (!isDays || p.v > 0 || idx === pts.length - 1) {
+          dotsSvg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isDays ? 3.2 : 3.6}" fill="${p.v > 0 ? lineColor : '#1c222b'}" stroke="${lineColor}" stroke-width="${p.v > 0 ? 1.5 : 1.4}" />`;
+        }
       });
 
-      // Linha de hover vertical + área interativa
-      const crosshairSvg = `<line id="hchartCrosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(230,237,243,0.35)" stroke-width="1" stroke-dasharray="3,3" style="display:none;" />`;
+      const crosshairSvg = `<line id="hchartCrosshair" x1="0" y1="${padT}" x2="0" y2="${baseLineY}" stroke="rgba(230,237,243,0.35)" stroke-width="1" stroke-dasharray="3,3" style="display:none;" />`;
       const hitRect = `<rect id="hchartHitArea" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
 
       svgContainer.innerHTML = `
         <svg class="hchart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${lineColor}" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="${lineColor}" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
           ${gridSvg}
           ${xLabelsSvg}
           ${crosshairSvg}
-          ${linesSvg}
+          ${areaPath ? `<path d="${areaPath}" fill="url(#${gradId})" />` : ''}
+          ${linePath ? `<path d="${linePath}" fill="none" stroke="${lineColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${dotsSvg}
           ${hitRect}
         </svg>
       `;
@@ -4113,8 +4157,6 @@
       const svgEl = svgContainer.querySelector('svg');
       const crosshair = svgEl.querySelector('#hchartCrosshair');
       const hitArea = svgEl.querySelector('#hchartHitArea');
-
-      const unitSuffix = uiState.hchartPeriod === 'dias' ? '/7d' : 'd';
 
       const handleMove = (clientX) => {
         const rect = svgEl.getBoundingClientRect();
@@ -4128,31 +4170,54 @@
         crosshair.setAttribute('x2', snapX.toFixed(1));
         crosshair.style.display = 'block';
 
-        const rows = visibleHobbies
-          .map(h => ({ titulo: h.titulo, cor: h.cor, val: seriesMap[h.id][idx] }))
-          .sort((a, b) => b.val - a.val);
+        const val = values[idx];
+        const items = details[idx] || [];
+        let bodyHtml = '';
 
-        if (rows.length === 0) {
-          tooltipEl.style.display = 'none';
-          return;
+        if (selectedHobby) {
+          const statusTxt = isDays
+            ? (val > 0 ? 'Praticado' : 'Não praticado')
+            : `${val} ${val === 1 ? 'dia' : 'dias'}`;
+          bodyHtml = `
+            <div class="hchart-tooltip-row">
+              <span class="hchart-tooltip-name">
+                <span class="hobby-color-dot" style="background:${selectedHobby.cor}; margin-right:0;"></span>
+                ${escapeHTML(selectedHobby.titulo)}
+              </span>
+              <span class="hchart-tooltip-val" style="color:${val > 0 ? selectedHobby.cor : 'var(--text-muted)'};">${statusTxt}</span>
+            </div>
+          `;
+        } else {
+          const headerTotal = isDays
+            ? `${val} ${val === 1 ? 'hobby' : 'hobbies'}`
+            : `${val} ${val === 1 ? 'check-in' : 'check-ins'}`;
+          bodyHtml = `<div class="hchart-tooltip-row" style="margin-bottom:4px;"><span>Total</span><span class="hchart-tooltip-val" style="color:${val > 0 ? '#60a5fa' : 'var(--text-muted)'};">${headerTotal}</span></div>`;
+          if (items.length > 0) {
+            bodyHtml += items.slice(0, 6).map(h => `
+              <div class="hchart-tooltip-row">
+                <span class="hchart-tooltip-name">
+                  <span class="hobby-color-dot" style="background:${h.cor}; margin-right:0;"></span>
+                  ${escapeHTML(h.titulo)}
+                </span>
+                ${h._count ? `<span class="hchart-tooltip-val" style="color:${h.cor};">${h._count}d</span>` : ''}
+              </div>
+            `).join('');
+            if (items.length > 6) {
+              bodyHtml += `<div class="helper-text" style="margin-top:3px;">+${items.length - 6} mais</div>`;
+            }
+          } else {
+            bodyHtml += `<div class="helper-text">Nenhum registro</div>`;
+          }
         }
 
         tooltipEl.innerHTML = `
           <div class="hchart-tooltip-title">${escapeHTML(labels[idx].full)}</div>
-          ${rows.map(r => `
-            <div class="hchart-tooltip-row">
-              <span class="hchart-tooltip-name">
-                <span class="hobby-color-dot" style="background:${r.cor}; margin-right:0;"></span>
-                ${escapeHTML(r.titulo)}
-              </span>
-              <span class="hchart-tooltip-val" style="color:${r.cor};">${r.val}${unitSuffix}</span>
-            </div>
-          `).join('')}
+          ${bodyHtml}
         `;
         tooltipEl.style.display = 'block';
 
         const wrapRect = wrapEl.getBoundingClientRect();
-        const tipW = tooltipEl.offsetWidth || 150;
+        const tipW = tooltipEl.offsetWidth || 155;
         const pxX = (snapX / W) * rect.width + (rect.left - wrapRect.left);
         let leftPos = pxX + 12;
         if (leftPos + tipW > wrapRect.width - 8) {
@@ -4171,19 +4236,30 @@
         tooltipEl.style.display = 'none';
       });
 
-      // Legenda clicável para mostrar/ocultar linhas
+      // Seletor de curva única: "Todos" ou 1 hobby por vez
       legendEl.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'hchart-legend-btn' + (!selectedHobby ? ' active' : '');
+      allBtn.style.setProperty('--chip-color', '#3b82f6');
+      allBtn.innerHTML = `<span class="hobby-color-dot" style="background:#3b82f6; margin-right:0;"></span>Todos`;
+      allBtn.onclick = () => {
+        uiState.hchartHobbyId = null;
+        renderHobbyLineChart();
+      };
+      legendEl.appendChild(allBtn);
+
       state.hobbies.forEach(h => {
-        const hidden = uiState.hiddenChartHobbies.includes(h.id);
+        const isActive = selectedHobby && selectedHobby.id === h.id;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'hchart-legend-btn' + (hidden ? ' inactive' : '');
-        btn.title = hidden ? 'Mostrar no gráfico' : 'Ocultar do gráfico';
+        btn.className = 'hchart-legend-btn' + (isActive ? ' active' : '');
+        btn.style.setProperty('--chip-color', h.cor);
+        btn.title = isActive ? 'Voltar para Todos' : `Ver apenas ${h.titulo}`;
         btn.innerHTML = `<span class="hobby-color-dot" style="background:${h.cor}; margin-right:0;"></span>${escapeHTML(h.titulo)}${h.descontinuado ? '<span class="badge-discontinued">desc.</span>' : ''}`;
         btn.onclick = () => {
-          const pos = uiState.hiddenChartHobbies.indexOf(h.id);
-          if (pos === -1) uiState.hiddenChartHobbies.push(h.id);
-          else uiState.hiddenChartHobbies.splice(pos, 1);
+          uiState.hchartHobbyId = isActive ? null : h.id;
           renderHobbyLineChart();
         };
         legendEl.appendChild(btn);
