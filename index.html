@@ -1112,26 +1112,6 @@
       box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--text-primary);
     }
 
-    .color-input-native {
-      width: 26px;
-      height: 26px;
-      padding: 0;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      background: var(--bg-base);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .color-input-native::-webkit-color-swatch-wrapper {
-      padding: 2px;
-    }
-
-    .color-input-native::-webkit-color-swatch {
-      border: none;
-      border-radius: 3px;
-    }
-
     .hobby-row-actions {
       display: flex;
       align-items: center;
@@ -2280,7 +2260,7 @@
             <div class="hobby-color-row">
               <span class="hobby-color-label">Cor:</span>
               <div class="color-swatches" id="addHobbyColorSwatches"></div>
-              <input type="color" id="inputHobbyCor" class="color-input-native" value="#3b82f6" title="Escolher cor personalizada" />
+              <input type="hidden" id="inputHobbyCor" value="#3b82f6" />
             </div>
             <datalist id="categoriasSalvas"></datalist>
           </div>
@@ -2319,7 +2299,6 @@
               <div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div><div>Dom</div>
             </div>
             <div class="hcal-grid" id="hcalGrid"></div>
-            <div class="helper-text" style="margin-top:8px; text-align:center;">Clique em um dia dos últimos 4 dias para fazer check-in retroativo.</div>
 
             <div class="hcal-legend" id="hcalLegenda"></div>
           </div>
@@ -2335,8 +2314,7 @@
 
             <!-- Visão: Gráfico de Linhas -->
             <div id="hobbyChartSection">
-              <div class="hstats-toolbar">
-                <span class="hstats-subtitle" id="hchartSubtitle">Prática nos últimos 7 dias (janela móvel)</span>
+              <div class="hstats-toolbar" style="justify-content: flex-end;">
                 <div class="nav-tabs">
                   <button class="tab-btn active" data-hchart-period="dias">30 dias</button>
                   <button class="tab-btn" data-hchart-period="6m">6 meses</button>
@@ -2543,10 +2521,10 @@
         </div>
 
         <div class="form-group">
-          <label for="editHobbyCor">Cor</label>
+          <label>Cor</label>
           <div class="hobby-color-row" style="margin-top:6px;">
             <div class="color-swatches" id="editHobbyColorSwatches"></div>
-            <input type="color" id="editHobbyCor" class="color-input-native" value="#3b82f6" title="Escolher cor personalizada" />
+            <input type="hidden" id="editHobbyCor" value="#3b82f6" />
           </div>
         </div>
 
@@ -2639,8 +2617,10 @@
     };
 
     const HOBBY_PALETTE = [
-      '#3b82f6', '#f59e0b', '#10b981', '#ec4899',
-      '#8b5cf6', '#06b6d4', '#f97316', '#e11d48'
+      '#3b82f6', '#06b6d4', '#14b8a6', '#10b981',
+      '#84cc16', '#eab308', '#f59e0b', '#f97316',
+      '#ef4444', '#e11d48', '#ec4899', '#d946ef',
+      '#a855f7', '#8b5cf6', '#6366f1', '#94a3b8'
     ];
 
     const NOVOS_HOBBIES = [
@@ -2835,7 +2815,7 @@
         if (unsubscribeFirestore) unsubscribeFirestore();
 
         unsubscribeFirestore = docRef.onSnapshot((doc) => {
-          setSyncStatus('online', 'Nuvem OK');
+          setSyncStatus('online', 'Nuvem sincronizada');
           if (!doc.exists) {
             if (state.events.length || state.tasks.length || state.hobbies.length) {
               pushToCloud();
@@ -2911,7 +2891,7 @@
         deletedIds: state.deletedIds || [],
         updatedAt: state.updatedAt
       }).then(() => {
-        setSyncStatus('online', 'Nuvem OK');
+        setSyncStatus('online', 'Nuvem sincronizada');
       }).catch((e) => {
         console.error(e);
         setSyncStatus('', 'Erro Sync');
@@ -3552,11 +3532,6 @@
           attachHobbySwipeHandlers(item, h, chaveSelecionada);
           container.appendChild(item);
         });
-
-        const hint = document.createElement('div');
-        hint.className = 'hobby-swipe-hint';
-        hint.textContent = 'Arraste → editar · ← excluir (ou use os ícones ao lado)';
-        container.appendChild(hint);
       }
 
       if (descontinuados.length > 0) {
@@ -3944,7 +3919,6 @@
     function renderHobbyLineChart() {
       const svgContainer = document.getElementById('hchartSvgContainer');
       const legendEl = document.getElementById('hchartLegend');
-      const subtitleEl = document.getElementById('hchartSubtitle');
       const tooltipEl = document.getElementById('hchartTooltip');
       tooltipEl.style.display = 'none';
 
@@ -3953,7 +3927,6 @@
       });
 
       if (state.hobbies.length === 0) {
-        subtitleEl.textContent = 'Evolução dos hobbies';
         svgContainer.innerHTML = `<div class="helper-text" style="padding:28px 12px; text-align:center;">Adicione hobbies para visualizar a curva de evolução.</div>`;
         legendEl.innerHTML = '';
         return;
@@ -3979,9 +3952,6 @@
       ref.setHours(0, 0, 0, 0);
 
       if (isDays) {
-        subtitleEl.textContent = selectedHobby
-          ? `${selectedHobby.titulo} · últimos 30 dias`
-          : 'Total de hobbies por dia (30 dias)';
         const totalDias = 30;
         for (let i = totalDias - 1; i >= 0; i--) {
           const dia = addDays(ref, -i);
@@ -4004,9 +3974,6 @@
         }
       } else {
         const numMeses = uiState.hchartPeriod === '6m' ? 6 : 12;
-        subtitleEl.textContent = selectedHobby
-          ? `${selectedHobby.titulo} · dias/mês (${numMeses}m)`
-          : `Total de check-ins/mês (${numMeses}m)`;
         const baseAno = ref.getFullYear();
         const baseMes = ref.getMonth();
 
@@ -4285,7 +4252,8 @@
       const mesRef = uiState.hcalRefDate.getMonth();
       const prefixoMes = `${anoRef}-${String(mesRef + 1).padStart(2, '0')}-`;
 
-      subtitleEl.textContent = isMes ? formatMonthYear(uiState.hcalRefDate) : 'Todo o histórico registrado';
+      subtitleEl.textContent = isMes ? formatMonthYear(uiState.hcalRefDate) : '';
+      subtitleEl.style.display = isMes ? '' : 'none';
 
       if (state.hobbies.length === 0) {
         listEl.innerHTML = `<div class="helper-text" style="padding:20px 8px; text-align:center;">Nenhum hobby cadastrado.</div>`;
@@ -4585,19 +4553,6 @@
     };
 
     // Hobbies Listeners
-    document.getElementById('inputHobbyCor').addEventListener('input', (e) => {
-      uiState.newHobbyColor = e.target.value;
-      document.querySelectorAll('#addHobbyColorSwatches .color-swatch').forEach(sw => {
-        sw.classList.toggle('selected', sw.title.toLowerCase() === e.target.value.toLowerCase());
-      });
-    });
-
-    document.getElementById('editHobbyCor').addEventListener('input', (e) => {
-      document.querySelectorAll('#editHobbyColorSwatches .color-swatch').forEach(sw => {
-        sw.classList.toggle('selected', sw.title.toLowerCase() === e.target.value.toLowerCase());
-      });
-    });
-
     document.getElementById('addHobbyBtn').onclick = () => {
       const tituloInput = document.getElementById('inputHobbyTitulo');
       const catInput = document.getElementById('inputHobbyCat');
