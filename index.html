@@ -880,6 +880,93 @@
       gap: 8px;
     }
 
+    .hobby-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hobby-color-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch.selected {
+      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--text-primary);
+    }
+
+    .color-input-native {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-base);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-input-native::-webkit-color-swatch-wrapper {
+      padding: 2px;
+    }
+
+    .color-input-native::-webkit-color-swatch {
+      border: none;
+      border-radius: 3px;
+    }
+
+    .hobby-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-edit-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 5px 7px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .icon-edit-btn:hover {
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.12);
+    }
+
     .hobby-check-row {
       display: flex;
       justify-content: space-between;
@@ -991,6 +1078,107 @@
       border-color: var(--accent);
     }
 
+    .hcal-cell.selectable {
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hcal-cell.selectable:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .hcal-cell.selected-day {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .checkin-date-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-xs {
+      padding: 2px 7px;
+      font-size: 10.5px;
+      border-radius: 4px;
+    }
+
+    .discontinued-section {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .discontinued-summary {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
+
+    .discontinued-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .discontinued-summary:hover {
+      color: var(--text-secondary);
+    }
+
+    .discontinued-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .discontinued-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      opacity: 0.78;
+    }
+
+    .discontinued-row-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .discontinued-row-title {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-discontinued {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(100, 116, 139, 0.16);
+      color: var(--text-secondary);
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+
     .hcal-day-num {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -1055,6 +1243,228 @@
       text-align: right;
       font-family: var(--font-mono);
       font-weight: 600;
+    }
+
+    /* Evolução (Gráfico de Linhas) & Ranking de Hobbies */
+    .hstats-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hstats-subtitle {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .hchart-wrap {
+      position: relative;
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 10px 6px;
+      overflow: hidden;
+    }
+
+    .hchart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .hchart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(20, 25, 32, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      color: var(--text-primary);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      z-index: 20;
+      min-width: 130px;
+      display: none;
+    }
+
+    .hchart-tooltip-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 3px;
+    }
+
+    .hchart-tooltip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+      font-size: 11.5px;
+    }
+
+    .hchart-tooltip-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 130px;
+    }
+
+    .hchart-tooltip-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .hchart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .hchart-legend-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: opacity 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .hchart-legend-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .hchart-legend-btn.inactive {
+      opacity: 0.35;
+      text-decoration: line-through;
+    }
+
+    .hrank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hrank-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .hrank-pos {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .hrank-pos.pos-1 {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .hrank-pos.pos-2 {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .hrank-pos.pos-3 {
+      background: rgba(217, 119, 6, 0.16);
+      color: #fb923c;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+
+    .hrank-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hrank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .hrank-name {
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .hrank-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hrank-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hrank-bar-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .hrank-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .hrank-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     /* Explorar */
@@ -1443,41 +1853,90 @@
               <input type="text" id="inputHobbyCat" list="categoriasSalvas" placeholder="Categoria" />
               <button class="btn btn-primary" id="addHobbyBtn">+</button>
             </div>
+            <div class="hobby-color-row">
+              <span class="hobby-color-label">Cor:</span>
+              <div class="color-swatches" id="addHobbyColorSwatches"></div>
+              <input type="color" id="inputHobbyCor" class="color-input-native" value="#3b82f6" title="Escolher cor personalizada" />
+            </div>
             <datalist id="categoriasSalvas"></datalist>
           </div>
 
           <div class="panel-card">
             <div class="panel-header">
               <span class="panel-label">Check-in</span>
-              <span class="hobby-cat-sub" id="checkinDataLabel" style="font-family:var(--font-mono);"></span>
+              <div class="checkin-date-controls">
+                <button type="button" class="btn btn-xs" id="checkinTodayBtn" style="display:none;">Hoje</button>
+                <span class="hobby-cat-sub" id="checkinDataLabel" style="font-family:var(--font-mono);"></span>
+              </div>
             </div>
             <div id="listaHobbies"></div>
+            <div id="descontinuadosContainer"></div>
           </div>
         </div>
 
-        <!-- Coluna Direita: Calendário de Frequência -->
-        <div class="panel-card">
-          <div class="panel-header">
-            <span class="panel-label">Frequência</span>
-            <div class="nav-tabs">
-              <button class="tab-btn active" id="btnHCalMes">Mês</button>
-              <button class="tab-btn" id="btnHCalSemana">Semana</button>
+        <!-- Coluna Direita: Calendário de Frequência + Evolução & Ranking -->
+        <div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <span class="panel-label">Frequência</span>
+              <div class="nav-tabs">
+                <button class="tab-btn active" id="btnHCalMes">Mês</button>
+                <button class="tab-btn" id="btnHCalSemana">Semana</button>
+              </div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom:10px;">
+              <button class="btn" id="prevHCalBtn">&lt;</button>
+              <span class="period-title" id="hcalPeriodoTitulo" style="font-size:13px;">--</span>
+              <button class="btn" id="nextHCalBtn">&gt;</button>
+            </div>
+
+            <div class="hcal-weekdays">
+              <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            <div class="hcal-grid" id="hcalGrid"></div>
+
+            <div class="hcal-legend" id="hcalLegenda"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <span class="panel-label">Evolução & Ranking</span>
+              <div class="nav-tabs">
+                <button class="tab-btn active" id="btnHStatsGrafico">Gráfico</button>
+                <button class="tab-btn" id="btnHStatsRanking">Ranking</button>
+              </div>
+            </div>
+
+            <!-- Visão: Gráfico de Linhas -->
+            <div id="hobbyChartSection">
+              <div class="hstats-toolbar">
+                <span class="hstats-subtitle" id="hchartSubtitle">Prática nos últimos 7 dias (janela móvel)</span>
+                <div class="nav-tabs">
+                  <button class="tab-btn active" data-hchart-period="dias">30 dias</button>
+                  <button class="tab-btn" data-hchart-period="6m">6 meses</button>
+                  <button class="tab-btn" data-hchart-period="12m">12 meses</button>
+                </div>
+              </div>
+              <div class="hchart-wrap" id="hchartWrap">
+                <div id="hchartSvgContainer"></div>
+                <div class="hchart-tooltip" id="hchartTooltip"></div>
+              </div>
+              <div class="hchart-legend" id="hchartLegend"></div>
+            </div>
+
+            <!-- Visão: Ranking -->
+            <div id="hobbyRankingSection" style="display:none;">
+              <div class="hstats-toolbar">
+                <span class="hstats-subtitle" id="hrankSubtitle">--</span>
+                <div class="nav-tabs">
+                  <button class="tab-btn active" id="btnHRankMes">Mês</button>
+                  <button class="tab-btn" id="btnHRankTotal">Todo o tempo</button>
+                </div>
+              </div>
+              <div class="hrank-list" id="hobbyRankingList"></div>
             </div>
           </div>
-
-          <div class="toolbar" style="margin-bottom:10px;">
-            <button class="btn" id="prevHCalBtn">&lt;</button>
-            <span class="period-title" id="hcalPeriodoTitulo" style="font-size:13px;">--</span>
-            <button class="btn" id="nextHCalBtn">&gt;</button>
-          </div>
-
-          <div class="hcal-weekdays">
-            <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
-          </div>
-          <div class="hcal-grid" id="hcalGrid"></div>
-
-          <div class="hcal-legend" id="hcalLegenda"></div>
-          <table class="stats-table" id="tabelaResumoMes"></table>
         </div>
       </div>
     </section>
@@ -1632,6 +2091,46 @@
     </div>
   </div>
 
+  <!-- MODAL: EDITAR HOBBY -->
+  <div class="modal-backdrop" id="editHobbyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Editar Hobby</span>
+        <button class="close-btn" data-close="editHobbyModal">&times;</button>
+      </div>
+
+      <form id="editHobbyForm">
+        <input type="hidden" id="editHobbyId" />
+
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" id="editHobbyTitulo" required placeholder="Nome do hobby" />
+        </div>
+
+        <div class="form-group">
+          <label>Categoria</label>
+          <input type="text" id="editHobbyCat" list="categoriasSalvas" placeholder="Categoria" />
+        </div>
+
+        <div class="form-group">
+          <label>Cor</label>
+          <div class="hobby-color-row" style="margin-top:6px;">
+            <div class="color-swatches" id="editHobbyColorSwatches"></div>
+            <input type="color" id="editHobbyCor" class="color-input-native" value="#3b82f6" title="Escolher cor personalizada" />
+          </div>
+        </div>
+
+        <div class="modal-footer" style="justify-content: space-between;">
+          <button type="button" class="btn" id="toggleDiscontinueHobbyBtn">Descontinuar</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn" data-close="editHobbyModal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: CONFIGURAÇÃO FIREBASE SYNC -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
@@ -1683,6 +2182,12 @@
       selectedMonthDay: null,
       hcalMode: 'mes',
       hcalRefDate: new Date(),
+      selectedCheckinDate: null,
+      hstatsMode: 'grafico',
+      hchartPeriod: 'dias',
+      hrankScope: 'mes',
+      hiddenChartHobbies: [],
+      newHobbyColor: null,
       hobbySugIdx: 0
     };
 
@@ -2387,22 +2892,101 @@
       datalist.innerHTML = unicas.map(c => `<option value="${escapeHTML(c)}">`).join('');
     }
 
+    function getNextFreeHobbyColor() {
+      const coresUsadas = state.hobbies.map(h => (h.cor || '').toLowerCase());
+      return HOBBY_PALETTE.find(c => !coresUsadas.includes(c.toLowerCase()))
+        || HOBBY_PALETTE[state.hobbies.length % HOBBY_PALETTE.length];
+    }
+
+    function renderColorSwatches(containerId, inputId, selectedColor, onSelect) {
+      const container = document.getElementById(containerId);
+      const input = document.getElementById(inputId);
+      if (!container || !input) return;
+
+      const normalized = (selectedColor || '#3b82f6').toLowerCase();
+      input.value = normalized;
+      container.innerHTML = '';
+
+      HOBBY_PALETTE.forEach(cor => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'color-swatch' + (cor.toLowerCase() === normalized ? ' selected' : '');
+        btn.style.backgroundColor = cor;
+        btn.title = cor;
+        btn.setAttribute('aria-label', `Cor ${cor}`);
+        btn.onclick = () => {
+          onSelect(cor);
+          renderColorSwatches(containerId, inputId, cor, onSelect);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function isWithinCheckinWindow(date) {
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+      const alvo = new Date(date);
+      alvo.setHours(0, 0, 0, 0);
+      const diff = diffDays(alvo, hoje);
+      return diff >= 0 && diff <= 3;
+    }
+
+    function getSelectedCheckinDate() {
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+      if (uiState.selectedCheckinDate) {
+        const parsed = fromISO(uiState.selectedCheckinDate);
+        if (isWithinCheckinWindow(parsed)) {
+          return parsed;
+        }
+        uiState.selectedCheckinDate = null;
+      }
+      return hoje;
+    }
+
     function renderHobbiesView() {
       const container = document.getElementById('listaHobbies');
+      const descContainer = document.getElementById('descontinuadosContainer');
+      const checkinTodayBtn = document.getElementById('checkinTodayBtn');
+
       const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
       const chaveHoje = toISO(hoje);
-      document.getElementById('checkinDataLabel').textContent = hoje.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      const dataSelecionada = getSelectedCheckinDate();
+      const chaveSelecionada = toISO(dataSelecionada);
+      const diff = diffDays(dataSelecionada, hoje);
+      const isHoje = chaveSelecionada === chaveHoje;
+
+      const fmtData = dataSelecionada.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      if (isHoje) {
+        document.getElementById('checkinDataLabel').textContent = fmtData;
+        checkinTodayBtn.style.display = 'none';
+      } else {
+        const sufixo = diff === 1 ? 'Ontem' : `${diff}d atrás`;
+        document.getElementById('checkinDataLabel').textContent = `${fmtData} • ${sufixo}`;
+        checkinTodayBtn.style.display = 'inline-flex';
+      }
 
       atualizarDatalistCategorias();
 
-      if (state.hobbies.length === 0) {
-        container.innerHTML = `<div class="helper-text">Nenhum hobby cadastrado.</div>`;
+      if (!uiState.newHobbyColor) {
+        uiState.newHobbyColor = getNextFreeHobbyColor();
+      }
+      renderColorSwatches('addHobbyColorSwatches', 'inputHobbyCor', uiState.newHobbyColor, (cor) => {
+        uiState.newHobbyColor = cor;
+      });
+
+      const ativos = state.hobbies.filter(h => !h.descontinuado);
+      const descontinuados = state.hobbies.filter(h => h.descontinuado);
+
+      if (ativos.length === 0) {
+        container.innerHTML = `<div class="helper-text">${descontinuados.length > 0 ? 'Nenhum hobby ativo.' : 'Nenhum hobby cadastrado.'}</div>`;
       } else {
-        const feitosHoje = state.hobbyLogs[chaveHoje] || [];
+        const feitosNaData = state.hobbyLogs[chaveSelecionada] || [];
         container.innerHTML = '';
 
-        state.hobbies.forEach(h => {
-          const marcado = feitosHoje.includes(h.id);
+        ativos.forEach(h => {
+          const marcado = feitosNaData.includes(h.id);
           const estiloBox = marcado
             ? `background-color: ${h.cor}; border-color: ${h.cor};`
             : `border-color: ${h.cor};`;
@@ -2419,26 +3003,97 @@
                 <div class="hobby-cat-sub">${escapeHTML(h.categoria)}</div>
               </div>
             </div>
-            <button class="icon-del-btn" title="Remover">&times;</button>
+            <div class="hobby-row-actions">
+              <button class="icon-edit-btn" title="Editar hobby" aria-label="Editar ${escapeHTML(h.titulo)}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </button>
+              <button class="icon-del-btn" title="Remover" aria-label="Remover ${escapeHTML(h.titulo)}">&times;</button>
+            </div>
           `;
 
-          row.querySelector('.hobby-left').onclick = () => toggleHobbyToday(h.id);
+          row.querySelector('.hobby-left').onclick = () => toggleHobbyOnDate(h.id, chaveSelecionada);
+          row.querySelector('.icon-edit-btn').onclick = () => openEditHobbyModal(h);
           row.querySelector('.icon-del-btn').onclick = () => removeHobby(h.id);
           container.appendChild(row);
         });
       }
 
+      if (descontinuados.length > 0) {
+        const wasOpen = Boolean(descContainer.querySelector('details')?.open);
+        descContainer.innerHTML = `
+          <details class="discontinued-section"${wasOpen ? ' open' : ''}>
+            <summary class="discontinued-summary">
+              <span>Descontinuados (${descontinuados.length})</span>
+              <span>▾</span>
+            </summary>
+            <div class="discontinued-list" id="descontinuadosList"></div>
+          </details>
+        `;
+        const descList = descContainer.querySelector('#descontinuadosList');
+        descontinuados.forEach(h => {
+          const item = document.createElement('div');
+          item.className = 'discontinued-row';
+          item.innerHTML = `
+            <div class="discontinued-row-info">
+              <span class="hobby-color-dot" style="background:${h.cor}; margin-right:0; flex-shrink:0;"></span>
+              <span class="discontinued-row-title" title="${escapeHTML(h.titulo)}">${escapeHTML(h.titulo)}</span>
+            </div>
+            <div class="hobby-row-actions">
+              <button type="button" class="btn btn-xs" data-reactivate="${h.id}">Reativar</button>
+              <button type="button" class="icon-edit-btn" title="Editar hobby" aria-label="Editar ${escapeHTML(h.titulo)}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </button>
+            </div>
+          `;
+          item.querySelector('[data-reactivate]').onclick = () => {
+            h.descontinuado = false;
+            saveState();
+          };
+          item.querySelector('.icon-edit-btn').onclick = () => openEditHobbyModal(h);
+          descList.appendChild(item);
+        });
+      } else {
+        descContainer.innerHTML = '';
+      }
+
       renderHobbyCalendar();
+      renderHobbyStatsPanel();
     }
 
-    function toggleHobbyToday(hobbyId) {
-      const chaveHoje = toISO(new Date());
-      state.hobbyLogs[chaveHoje] = state.hobbyLogs[chaveHoje] || [];
-      const idx = state.hobbyLogs[chaveHoje].indexOf(hobbyId);
-      if (idx === -1) {
-        state.hobbyLogs[chaveHoje].push(hobbyId);
+    function openEditHobbyModal(hobby) {
+      document.getElementById('editHobbyId').value = hobby.id;
+      document.getElementById('editHobbyTitulo').value = hobby.titulo || '';
+      document.getElementById('editHobbyCat').value = hobby.categoria || '';
+      const corAtual = hobby.cor || HOBBY_PALETTE[0];
+      renderColorSwatches('editHobbyColorSwatches', 'editHobbyCor', corAtual, () => {});
+
+      const btnDisc = document.getElementById('toggleDiscontinueHobbyBtn');
+      if (hobby.descontinuado) {
+        btnDisc.textContent = 'Reativar';
+        btnDisc.className = 'btn btn-primary';
       } else {
-        state.hobbyLogs[chaveHoje].splice(idx, 1);
+        btnDisc.textContent = 'Descontinuar';
+        btnDisc.className = 'btn btn-danger';
+      }
+
+      document.getElementById('editHobbyModal').classList.add('open');
+      setTimeout(() => document.getElementById('editHobbyTitulo').focus(), 50);
+    }
+
+    function toggleHobbyOnDate(hobbyId, dateISO) {
+      const chave = dateISO || toISO(getSelectedCheckinDate());
+      state.hobbyLogs[chave] = state.hobbyLogs[chave] || [];
+      const idx = state.hobbyLogs[chave].indexOf(hobbyId);
+      if (idx === -1) {
+        state.hobbyLogs[chave].push(hobbyId);
+      } else {
+        state.hobbyLogs[chave].splice(idx, 1);
       }
       saveState();
     }
@@ -2453,9 +3108,9 @@
       const grid = document.getElementById('hcalGrid');
       const tituloPeriodo = document.getElementById('hcalPeriodoTitulo');
       const legenda = document.getElementById('hcalLegenda');
-      const tabelaStats = document.getElementById('tabelaResumoMes');
 
       const hojeChave = toISO(new Date());
+      const chaveSelecionada = toISO(getSelectedCheckinDate());
       const anoRef = uiState.hcalRefDate.getFullYear();
       const mesRef = uiState.hcalRefDate.getMonth();
 
@@ -2479,6 +3134,8 @@
           const chave = toISO(dataCelula);
           const idsFeitos = state.hobbyLogs[chave] || [];
           const isHoje = chave === hojeChave;
+          const isSelectable = isWithinCheckinWindow(dataCelula);
+          const isSelected = isSelectable && chave === chaveSelecionada && !isHoje;
 
           let bolinhasHtml = '';
           idsFeitos.forEach(id => {
@@ -2487,12 +3144,23 @@
             }
           });
 
-          grid.innerHTML += `
-            <div class="hcal-cell ${isHoje ? 'today' : ''}">
-              <span class="hcal-day-num">${dia}</span>
-              <div class="hcal-dots">${bolinhasHtml}</div>
-            </div>
+          const cell = document.createElement('div');
+          cell.className = 'hcal-cell'
+            + (isHoje ? ' today' : '')
+            + (isSelectable ? ' selectable' : '')
+            + (isSelected || (isHoje && chave === chaveSelecionada) ? ' selected-day' : '');
+          if (isSelectable) {
+            cell.title = isHoje ? 'Check-in de hoje' : 'Clique para fazer check-in neste dia';
+            cell.onclick = () => {
+              uiState.selectedCheckinDate = isHoje ? null : chave;
+              renderHobbiesView();
+            };
+          }
+          cell.innerHTML = `
+            <span class="hcal-day-num">${dia}</span>
+            <div class="hcal-dots">${bolinhasHtml}</div>
           `;
+          grid.appendChild(cell);
         }
       } else {
         const diaSemana = uiState.hcalRefDate.getDay();
@@ -2507,20 +3175,34 @@
           const chave = toISO(dataCelula);
           const idsFeitos = state.hobbyLogs[chave] || [];
           const isHoje = chave === hojeChave;
+          const isSelectable = isWithinCheckinWindow(dataCelula);
+          const isSelected = isSelectable && chave === chaveSelecionada && !isHoje;
 
           let bolinhasHtml = '';
           idsFeitos.forEach(id => {
             if (mapaHobbies[id]) {
-              bolinhasHtml += `<span class="hcal-dot" style="background:${mapaHobbies[id].cor};"></span>`;
+              bolinhasHtml += `<span class="hcal-dot" style="background:${mapaHobbies[id].cor};" title="${escapeHTML(mapaHobbies[id].titulo)}"></span>`;
             }
           });
 
-          grid.innerHTML += `
-            <div class="hcal-cell ${isHoje ? 'today' : ''}" style="min-height: 64px;">
-              <span class="hcal-day-num">${dataCelula.getDate()}</span>
-              <div class="hcal-dots">${bolinhasHtml}</div>
-            </div>
+          const cell = document.createElement('div');
+          cell.className = 'hcal-cell'
+            + (isHoje ? ' today' : '')
+            + (isSelectable ? ' selectable' : '')
+            + (isSelected || (isHoje && chave === chaveSelecionada) ? ' selected-day' : '');
+          cell.style.minHeight = '64px';
+          if (isSelectable) {
+            cell.title = isHoje ? 'Check-in de hoje' : 'Clique para fazer check-in neste dia';
+            cell.onclick = () => {
+              uiState.selectedCheckinDate = isHoje ? null : chave;
+              renderHobbiesView();
+            };
+          }
+          cell.innerHTML = `
+            <span class="hcal-day-num">${dataCelula.getDate()}</span>
+            <div class="hcal-dots">${bolinhasHtml}</div>
           `;
+          grid.appendChild(cell);
         }
       }
 
@@ -2531,46 +3213,358 @@
             <span class="hobby-color-dot" style="background:${h.cor};"></span>${escapeHTML(h.titulo)}
           </span>
         `).join('');
-
-        const contagemMensal = {};
-        state.hobbies.forEach(h => { contagemMensal[h.id] = 0; });
-
-        const prefixoMes = `${anoRef}-${String(mesRef + 1).padStart(2, '0')}-`;
-        Object.keys(state.hobbyLogs).forEach(chaveData => {
-          if (chaveData.startsWith(prefixoMes)) {
-            state.hobbyLogs[chaveData].forEach(id => {
-              if (contagemMensal[id] !== undefined) {
-                contagemMensal[id]++;
-              }
-            });
-          }
-        });
-
-        const ordenados = [...state.hobbies].sort((a, b) => contagemMensal[b.id] - contagemMensal[a.id]);
-        const maisPraticado = ordenados[0];
-        const menosPraticado = ordenados[ordenados.length - 1];
-
-        const qtdMais = contagemMensal[maisPraticado.id];
-        const qtdMenos = contagemMensal[menosPraticado.id];
-
-        tabelaStats.innerHTML = `
-          <tr>
-            <td class="stats-label">Mais praticado</td>
-            <td class="stats-val" style="color:${maisPraticado.cor};">
-              ${qtdMais > 0 ? `${escapeHTML(maisPraticado.titulo)} (${qtdMais}d)` : '—'}
-            </td>
-          </tr>
-          <tr>
-            <td class="stats-label">Menos praticado</td>
-            <td class="stats-val" style="color:${menosPraticado.cor};">
-              ${state.hobbies.length > 1 ? `${escapeHTML(menosPraticado.titulo)} (${qtdMenos}d)` : '—'}
-            </td>
-          </tr>
-        `;
       } else {
         legenda.style.display = 'none';
-        tabelaStats.innerHTML = '';
       }
+    }
+
+    function renderHobbyStatsPanel() {
+      const chartSection = document.getElementById('hobbyChartSection');
+      const rankingSection = document.getElementById('hobbyRankingSection');
+      const btnGrafico = document.getElementById('btnHStatsGrafico');
+      const btnRanking = document.getElementById('btnHStatsRanking');
+      if (!chartSection || !rankingSection) return;
+
+      const isGrafico = uiState.hstatsMode === 'grafico';
+      btnGrafico.classList.toggle('active', isGrafico);
+      btnRanking.classList.toggle('active', !isGrafico);
+      chartSection.style.display = isGrafico ? 'block' : 'none';
+      rankingSection.style.display = isGrafico ? 'none' : 'block';
+
+      if (isGrafico) {
+        renderHobbyLineChart();
+      } else {
+        renderHobbyRanking();
+      }
+    }
+
+    function renderHobbyLineChart() {
+      const svgContainer = document.getElementById('hchartSvgContainer');
+      const legendEl = document.getElementById('hchartLegend');
+      const subtitleEl = document.getElementById('hchartSubtitle');
+      const tooltipEl = document.getElementById('hchartTooltip');
+      tooltipEl.style.display = 'none';
+
+      document.querySelectorAll('[data-hchart-period]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hchartPeriod === uiState.hchartPeriod);
+      });
+
+      if (state.hobbies.length === 0) {
+        subtitleEl.textContent = 'Evolução dos hobbies';
+        svgContainer.innerHTML = `<div class="helper-text" style="padding:28px 12px; text-align:center;">Adicione hobbies para visualizar a curva de evolução.</div>`;
+        legendEl.innerHTML = '';
+        return;
+      }
+
+      // Remove ids obsoletos do filtro de legenda
+      const validIds = new Set(state.hobbies.map(h => h.id));
+      uiState.hiddenChartHobbies = (uiState.hiddenChartHobbies || []).filter(id => validIds.has(id));
+
+      const labels = [];
+      const seriesMap = {};
+      state.hobbies.forEach(h => { seriesMap[h.id] = []; });
+
+      const ref = new Date();
+      ref.setHours(0, 0, 0, 0);
+
+      if (uiState.hchartPeriod === 'dias') {
+        subtitleEl.textContent = 'Dias praticados nos últimos 7 dias (janela móvel)';
+        const totalDias = 30;
+        for (let i = totalDias - 1; i >= 0; i--) {
+          const diaFim = addDays(ref, -i);
+          labels.push({
+            short: diaFim.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
+            full: diaFim.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })
+          });
+
+          const contagemJanela = {};
+          state.hobbies.forEach(h => { contagemJanela[h.id] = 0; });
+
+          for (let j = 0; j < 7; j++) {
+            const dCheck = toISO(addDays(diaFim, -j));
+            const logs = state.hobbyLogs[dCheck] || [];
+            logs.forEach(id => {
+              if (contagemJanela[id] !== undefined) contagemJanela[id]++;
+            });
+          }
+
+          state.hobbies.forEach(h => {
+            seriesMap[h.id].push(contagemJanela[h.id]);
+          });
+        }
+      } else {
+        const numMeses = uiState.hchartPeriod === '6m' ? 6 : 12;
+        subtitleEl.textContent = `Total de dias praticados por mês (${numMeses} meses)`;
+        const baseAno = ref.getFullYear();
+        const baseMes = ref.getMonth();
+
+        for (let i = numMeses - 1; i >= 0; i--) {
+          const dMes = new Date(baseAno, baseMes - i, 1);
+          const prefixo = `${dMes.getFullYear()}-${String(dMes.getMonth() + 1).padStart(2, '0')}-`;
+          const nomeCurto = dMes.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
+          labels.push({
+            short: nomeCurto.charAt(0).toUpperCase() + nomeCurto.slice(1),
+            full: formatMonthYear(dMes)
+          });
+
+          const contagemMes = {};
+          state.hobbies.forEach(h => { contagemMes[h.id] = 0; });
+
+          Object.keys(state.hobbyLogs || {}).forEach(chaveData => {
+            if (chaveData.startsWith(prefixo)) {
+              (state.hobbyLogs[chaveData] || []).forEach(id => {
+                if (contagemMes[id] !== undefined) contagemMes[id]++;
+              });
+            }
+          });
+
+          state.hobbies.forEach(h => {
+            seriesMap[h.id].push(contagemMes[h.id]);
+          });
+        }
+      }
+
+      const visibleHobbies = state.hobbies.filter(h => !uiState.hiddenChartHobbies.includes(h.id));
+      let maxVal = 1;
+      visibleHobbies.forEach(h => {
+        seriesMap[h.id].forEach(v => { if (v > maxVal) maxVal = v; });
+      });
+
+      if (uiState.hchartPeriod === 'dias') {
+        maxVal = Math.max(4, Math.min(7, Math.ceil(maxVal)));
+      } else {
+        maxVal = Math.max(4, Math.ceil(maxVal / 2) * 2);
+      }
+
+      const W = 620;
+      const H = 230;
+      const padL = 32;
+      const padR = 16;
+      const padT = 16;
+      const padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const n = labels.length;
+
+      const xAt = (idx) => n <= 1 ? padL + plotW / 2 : padL + (idx / (n - 1)) * plotW;
+      const yAt = (val) => padT + plotH - (val / maxVal) * plotH;
+
+      // Grid horizontal e ticks Y
+      let gridSvg = '';
+      const ySteps = Math.min(4, maxVal);
+      for (let s = 0; s <= ySteps; s++) {
+        const val = Math.round((maxVal / ySteps) * s);
+        const y = yAt(val);
+        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(139,148,158,0.16)" stroke-dasharray="${s === 0 ? '' : '3,3'}" />`;
+        gridSvg += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#656d76" font-size="10" font-family="JetBrains Mono, monospace">${val}</text>`;
+      }
+
+      // Labels X espaçados
+      let xLabelsSvg = '';
+      const maxXLabels = uiState.hchartPeriod === 'dias' ? 6 : n;
+      const stepX = Math.max(1, Math.ceil((n - 1) / Math.max(1, maxXLabels - 1)));
+      for (let i = 0; i < n; i++) {
+        if (i === 0 || i === n - 1 || i % stepX === 0) {
+          if (i !== n - 1 && n - 1 - i < stepX * 0.55) continue;
+          const x = xAt(i);
+          xLabelsSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#656d76" font-size="10" font-family="JetBrains Mono, monospace">${escapeHTML(labels[i].short)}</text>`;
+        }
+      }
+
+      // Linhas suaves (Catmull-Rom / quadratic fallback simples)
+      let linesSvg = '';
+      visibleHobbies.forEach(h => {
+        const vals = seriesMap[h.id];
+        if (!vals.length) return;
+        const pts = vals.map((v, i) => ({ x: xAt(i), y: yAt(v) }));
+
+        let dPath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1];
+          const curr = pts[i];
+          const cx = ((prev.x + curr.x) / 2).toFixed(1);
+          dPath += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+        }
+
+        linesSvg += `<path d="${dPath}" fill="none" stroke="${h.cor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />`;
+
+        // Pontos visíveis (sem poluir no modo 30 dias)
+        const showAllDots = uiState.hchartPeriod !== 'dias';
+        pts.forEach((p, idx) => {
+          if (showAllDots || idx === pts.length - 1) {
+            linesSvg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${showAllDots ? 3.2 : 3.5}" fill="${h.cor}" stroke="#0d1117" stroke-width="1.4" />`;
+          }
+        });
+      });
+
+      // Linha de hover vertical + área interativa
+      const crosshairSvg = `<line id="hchartCrosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(230,237,243,0.35)" stroke-width="1" stroke-dasharray="3,3" style="display:none;" />`;
+      const hitRect = `<rect id="hchartHitArea" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
+
+      svgContainer.innerHTML = `
+        <svg class="hchart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+          ${gridSvg}
+          ${xLabelsSvg}
+          ${crosshairSvg}
+          ${linesSvg}
+          ${hitRect}
+        </svg>
+      `;
+
+      // Interação de Tooltip
+      const wrapEl = document.getElementById('hchartWrap');
+      const svgEl = svgContainer.querySelector('svg');
+      const crosshair = svgEl.querySelector('#hchartCrosshair');
+      const hitArea = svgEl.querySelector('#hchartHitArea');
+
+      const unitSuffix = uiState.hchartPeriod === 'dias' ? '/7d' : 'd';
+
+      const handleMove = (clientX) => {
+        const rect = svgEl.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const clampedX = Math.max(padL, Math.min(W - padR, relX));
+        const ratio = plotW > 0 ? (clampedX - padL) / plotW : 0;
+        const idx = Math.max(0, Math.min(n - 1, Math.round(ratio * (n - 1))));
+        const snapX = xAt(idx);
+
+        crosshair.setAttribute('x1', snapX.toFixed(1));
+        crosshair.setAttribute('x2', snapX.toFixed(1));
+        crosshair.style.display = 'block';
+
+        const rows = visibleHobbies
+          .map(h => ({ titulo: h.titulo, cor: h.cor, val: seriesMap[h.id][idx] }))
+          .sort((a, b) => b.val - a.val);
+
+        if (rows.length === 0) {
+          tooltipEl.style.display = 'none';
+          return;
+        }
+
+        tooltipEl.innerHTML = `
+          <div class="hchart-tooltip-title">${escapeHTML(labels[idx].full)}</div>
+          ${rows.map(r => `
+            <div class="hchart-tooltip-row">
+              <span class="hchart-tooltip-name">
+                <span class="hobby-color-dot" style="background:${r.cor}; margin-right:0;"></span>
+                ${escapeHTML(r.titulo)}
+              </span>
+              <span class="hchart-tooltip-val" style="color:${r.cor};">${r.val}${unitSuffix}</span>
+            </div>
+          `).join('')}
+        `;
+        tooltipEl.style.display = 'block';
+
+        const wrapRect = wrapEl.getBoundingClientRect();
+        const tipW = tooltipEl.offsetWidth || 150;
+        const pxX = (snapX / W) * rect.width + (rect.left - wrapRect.left);
+        let leftPos = pxX + 12;
+        if (leftPos + tipW > wrapRect.width - 8) {
+          leftPos = Math.max(8, pxX - tipW - 12);
+        }
+        tooltipEl.style.left = `${leftPos}px`;
+        tooltipEl.style.top = `12px`;
+      };
+
+      hitArea.addEventListener('mousemove', (e) => handleMove(e.clientX));
+      hitArea.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+      }, { passive: true });
+      hitArea.addEventListener('mouseleave', () => {
+        crosshair.style.display = 'none';
+        tooltipEl.style.display = 'none';
+      });
+
+      // Legenda clicável para mostrar/ocultar linhas
+      legendEl.innerHTML = '';
+      state.hobbies.forEach(h => {
+        const hidden = uiState.hiddenChartHobbies.includes(h.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hchart-legend-btn' + (hidden ? ' inactive' : '');
+        btn.title = hidden ? 'Mostrar no gráfico' : 'Ocultar do gráfico';
+        btn.innerHTML = `<span class="hobby-color-dot" style="background:${h.cor}; margin-right:0;"></span>${escapeHTML(h.titulo)}${h.descontinuado ? '<span class="badge-discontinued">desc.</span>' : ''}`;
+        btn.onclick = () => {
+          const pos = uiState.hiddenChartHobbies.indexOf(h.id);
+          if (pos === -1) uiState.hiddenChartHobbies.push(h.id);
+          else uiState.hiddenChartHobbies.splice(pos, 1);
+          renderHobbyLineChart();
+        };
+        legendEl.appendChild(btn);
+      });
+    }
+
+    function renderHobbyRanking() {
+      const listEl = document.getElementById('hobbyRankingList');
+      const subtitleEl = document.getElementById('hrankSubtitle');
+      const btnMes = document.getElementById('btnHRankMes');
+      const btnTotal = document.getElementById('btnHRankTotal');
+
+      const isMes = uiState.hrankScope === 'mes';
+      btnMes.classList.toggle('active', isMes);
+      btnTotal.classList.toggle('active', !isMes);
+
+      const anoRef = uiState.hcalRefDate.getFullYear();
+      const mesRef = uiState.hcalRefDate.getMonth();
+      const prefixoMes = `${anoRef}-${String(mesRef + 1).padStart(2, '0')}-`;
+
+      subtitleEl.textContent = isMes ? formatMonthYear(uiState.hcalRefDate) : 'Todo o histórico registrado';
+
+      if (state.hobbies.length === 0) {
+        listEl.innerHTML = `<div class="helper-text" style="padding:20px 8px; text-align:center;">Nenhum hobby cadastrado.</div>`;
+        return;
+      }
+
+      const contagens = {};
+      state.hobbies.forEach(h => { contagens[h.id] = 0; });
+
+      let totalRegistros = 0;
+      Object.keys(state.hobbyLogs || {}).forEach(chaveData => {
+        if (isMes && !chaveData.startsWith(prefixoMes)) return;
+        (state.hobbyLogs[chaveData] || []).forEach(id => {
+          if (contagens[id] !== undefined) {
+            contagens[id]++;
+            totalRegistros++;
+          }
+        });
+      });
+
+      const ordenados = [...state.hobbies].sort((a, b) => {
+        const diff = contagens[b.id] - contagens[a.id];
+        if (diff !== 0) return diff;
+        return a.titulo.localeCompare(b.titulo, 'pt-BR');
+      });
+
+      const maxCount = Math.max(1, contagens[ordenados[0].id] || 0);
+
+      listEl.innerHTML = ordenados.map((h, idx) => {
+        const pos = idx + 1;
+        const qtd = contagens[h.id];
+        const pctBar = qtd > 0 ? Math.max(6, Math.round((qtd / maxCount) * 100)) : 0;
+        const pctShare = totalRegistros > 0 ? Math.round((qtd / totalRegistros) * 100) : 0;
+        const posClass = pos <= 3 && qtd > 0 ? ` pos-${pos}` : '';
+
+        return `
+          <div class="hrank-item">
+            <div class="hrank-pos${posClass}">${pos}º</div>
+            <div class="hrank-info">
+              <div class="hrank-top">
+                <span class="hrank-name">
+                  <span class="hobby-color-dot" style="background:${h.cor};"></span>
+                  <span class="hrank-name-text">${escapeHTML(h.titulo)}</span>${h.descontinuado ? '<span class="badge-discontinued">desc.</span>' : ''}
+                </span>
+                <span class="hrank-val" style="color:${qtd > 0 ? h.cor : 'var(--text-muted)'};">${qtd} ${qtd === 1 ? 'dia' : 'dias'}</span>
+              </div>
+              <div class="hrank-bar-track">
+                <div class="hrank-bar-fill" style="width:${pctBar}%; background:${h.cor};"></div>
+              </div>
+              <div class="hrank-meta">
+                <span>${escapeHTML(h.categoria)}</span>
+                <span>${qtd > 0 ? `${pctShare}% do total` : 'Sem registros'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     /*****************************************************************
@@ -2797,25 +3791,61 @@
     };
 
     // Hobbies Listeners
+    document.getElementById('inputHobbyCor').addEventListener('input', (e) => {
+      uiState.newHobbyColor = e.target.value;
+      document.querySelectorAll('#addHobbyColorSwatches .color-swatch').forEach(sw => {
+        sw.classList.toggle('selected', sw.title.toLowerCase() === e.target.value.toLowerCase());
+      });
+    });
+
+    document.getElementById('editHobbyCor').addEventListener('input', (e) => {
+      document.querySelectorAll('#editHobbyColorSwatches .color-swatch').forEach(sw => {
+        sw.classList.toggle('selected', sw.title.toLowerCase() === e.target.value.toLowerCase());
+      });
+    });
+
     document.getElementById('addHobbyBtn').onclick = () => {
       const tituloInput = document.getElementById('inputHobbyTitulo');
       const catInput = document.getElementById('inputHobbyCat');
+      const corInput = document.getElementById('inputHobbyCor');
       const titulo = tituloInput.value.trim();
       const cat = catInput.value.trim() || 'Geral';
       if (!titulo) return;
 
-      const coresUsadas = state.hobbies.map(h => h.cor);
-      const corLivre = HOBBY_PALETTE.find(c => !coresUsadas.includes(c)) || HOBBY_PALETTE[state.hobbies.length % HOBBY_PALETTE.length];
+      const corEscolhida = uiState.newHobbyColor || corInput.value || getNextFreeHobbyColor();
 
       state.hobbies.push({
         id: 'hob_' + Date.now(),
         titulo,
         categoria: cat,
-        cor: corLivre
+        cor: corEscolhida
       });
 
       tituloInput.value = '';
       catInput.value = '';
+      uiState.newHobbyColor = getNextFreeHobbyColor();
+      saveState();
+    };
+
+    document.getElementById('editHobbyForm').onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editHobbyId').value;
+      const titulo = document.getElementById('editHobbyTitulo').value.trim();
+      const cat = document.getElementById('editHobbyCat').value.trim() || 'Geral';
+      const cor = document.getElementById('editHobbyCor').value || HOBBY_PALETTE[0];
+      if (!id || !titulo) return;
+
+      const idx = state.hobbies.findIndex(h => h.id === id);
+      if (idx > -1) {
+        state.hobbies[idx] = {
+          ...state.hobbies[idx],
+          titulo,
+          categoria: cat,
+          cor
+        };
+      }
+
+      document.getElementById('editHobbyModal').classList.remove('open');
       saveState();
     };
 
@@ -2840,6 +3870,9 @@
         uiState.hcalRefDate = addDays(uiState.hcalRefDate, -7);
       }
       renderHobbyCalendar();
+      if (uiState.hstatsMode === 'ranking' && uiState.hrankScope === 'mes') {
+        renderHobbyRanking();
+      }
     };
 
     document.getElementById('nextHCalBtn').onclick = () => {
@@ -2849,6 +3882,50 @@
         uiState.hcalRefDate = addDays(uiState.hcalRefDate, 7);
       }
       renderHobbyCalendar();
+      if (uiState.hstatsMode === 'ranking' && uiState.hrankScope === 'mes') {
+        renderHobbyRanking();
+      }
+    };
+
+    document.getElementById('btnHStatsGrafico').onclick = () => {
+      uiState.hstatsMode = 'grafico';
+      renderHobbyStatsPanel();
+    };
+
+    document.getElementById('btnHStatsRanking').onclick = () => {
+      uiState.hstatsMode = 'ranking';
+      renderHobbyStatsPanel();
+    };
+
+    document.querySelectorAll('[data-hchart-period]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        uiState.hchartPeriod = btn.dataset.hchartPeriod;
+        renderHobbyLineChart();
+      });
+    });
+
+    document.getElementById('btnHRankMes').onclick = () => {
+      uiState.hrankScope = 'mes';
+      renderHobbyRanking();
+    };
+
+    document.getElementById('checkinTodayBtn').onclick = () => {
+      uiState.selectedCheckinDate = null;
+      renderHobbiesView();
+    };
+
+    document.getElementById('toggleDiscontinueHobbyBtn').onclick = () => {
+      const id = document.getElementById('editHobbyId').value;
+      const hobby = state.hobbies.find(h => h.id === id);
+      if (!hobby) return;
+      hobby.descontinuado = !hobby.descontinuado;
+      document.getElementById('editHobbyModal').classList.remove('open');
+      saveState();
+    };
+
+    document.getElementById('btnHRankTotal').onclick = () => {
+      uiState.hrankScope = 'total';
+      renderHobbyRanking();
     };
 
     // Explorar Listeners
