@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.json" />
 
   <!-- Favicon SVG & Placeholder para Apple Touch Icon PNG gerado via Canvas -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d1117'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23252c37' stroke-width='4'/%3E%3Cg transform='rotate(-30 64 64)'%3E%3Cellipse cx='64' cy='64' rx='44' ry='19' fill='none' stroke='%233b82f6' stroke-width='7'/%3E%3Ccircle cx='108' cy='64' r='9' fill='%23f59e0b'/%3E%3C/g%3E%3Ccircle cx='64' cy='64' r='17' fill='%233b82f6'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
 
   <script>
@@ -22,36 +22,109 @@
         canvas.width = 180;
         canvas.height = 180;
         const ctx = canvas.getContext('2d');
+        const cx = 90;
+        const cy = 90;
+        const tilt = (-32 * Math.PI) / 180;
+        const rx = 64;
+        const ry = 25;
 
+        // Fundo e borda sutil
         ctx.fillStyle = '#0d1117';
         ctx.fillRect(0, 0, 180, 180);
 
         ctx.strokeStyle = '#252c37';
         ctx.lineWidth = 4;
-        ctx.strokeRect(10, 10, 160, 160);
+        ctx.strokeRect(8, 8, 164, 164);
 
-        // Anel orbital inclinado em -30° e satélite âmbar sobre a linha
+        // Grade técnica de radar
         ctx.save();
-        ctx.translate(90, 90);
-        ctx.rotate(-Math.PI / 6);
-
-        ctx.strokeStyle = '#3b82f6';
-        ctx.lineWidth = 9;
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.ellipse(0, 0, 62, 27, 0, 0, Math.PI * 2);
+        ctx.moveTo(cx, 18); ctx.lineTo(cx, 162);
+        ctx.moveTo(18, cy); ctx.lineTo(162, cy);
         ctx.stroke();
 
-        ctx.fillStyle = '#f59e0b';
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
         ctx.beginPath();
-        ctx.arc(62, 0, 12, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(36, 36); ctx.lineTo(144, 144);
+        ctx.moveTo(144, 36); ctx.lineTo(36, 144);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.beginPath(); ctx.arc(cx, cy, 40, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, 70, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.setLineDash([3, 4.5]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+        ctx.beginPath(); ctx.arc(cx, cy, 56, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
 
-        // Núcleo central sólido azul
-        ctx.fillStyle = '#3b82f6';
+        // Órbita — metade traseira (passa atrás do planeta)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt);
+        ctx.strokeStyle = 'rgba(59,130,246,0.42)';
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.arc(90, 90, 24, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, rx, ry, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Brilho externo sutil do planeta
+        const pGlow = ctx.createRadialGradient(cx, cy, 18, cx, cy, 48);
+        pGlow.addColorStop(0, 'rgba(59,130,246,0.34)');
+        pGlow.addColorStop(1, 'rgba(59,130,246,0)');
+        ctx.fillStyle = pGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 48, 0, Math.PI * 2);
         ctx.fill();
+
+        // Planeta / Núcleo central com gradiente suave
+        const pGrad = ctx.createRadialGradient(cx - 8, cy - 10, 4, cx, cy, 27);
+        pGrad.addColorStop(0, '#60a5fa');
+        pGrad.addColorStop(1, '#2563eb');
+        ctx.fillStyle = pGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 27, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Órbita — metade frontal (por cima do planeta) + halo luminoso
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt);
+
+        ctx.strokeStyle = 'rgba(59,130,246,0.22)';
+        ctx.lineWidth = 11.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 6.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+        ctx.stroke();
+
+        // Satélite âmbar com brilho discreto no quadrante superior direito
+        const sGlow = ctx.createRadialGradient(rx, 0, 4, rx, 0, 20);
+        sGlow.addColorStop(0, 'rgba(251,191,36,0.48)');
+        sGlow.addColorStop(1, 'rgba(245,158,11,0)');
+        ctx.fillStyle = sGlow;
+        ctx.beginPath();
+        ctx.arc(rx, 0, 20, 0, Math.PI * 2);
+        ctx.fill();
+
+        const sGrad = ctx.createRadialGradient(rx - 3, -3, 1, rx, 0, 10.5);
+        sGrad.addColorStop(0, '#fbbf24');
+        sGrad.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = sGrad;
+        ctx.beginPath();
+        ctx.arc(rx, 0, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
 
         const pngUrl = canvas.toDataURL('image/png');
         document.getElementById('appleTouchIcon').setAttribute('href', pngUrl);
@@ -2311,12 +2384,36 @@
   <header>
     <div class="brand">
       <div class="brand-logo">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <g transform="rotate(-30 12 12)">
-            <ellipse cx="12" cy="12" rx="9.2" ry="4.1" stroke="#3b82f6" stroke-width="1.8" />
-            <circle cx="21.2" cy="12" r="1.9" fill="#f59e0b" />
+        <svg width="20" height="20" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="hdrPlanetGrad" cx="38%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </radialGradient>
+            <radialGradient id="hdrPlanetGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="hdrSatGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </radialGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none">
+            <line x1="64" y1="8" x2="64" y2="120"/>
+            <line x1="8" y1="64" x2="120" y2="64"/>
+            <circle cx="64" cy="64" r="42" stroke-dasharray="3 5"/>
           </g>
-          <circle cx="12" cy="12" r="3.4" fill="#3b82f6" />
+          <g transform="rotate(-32 64 64)">
+            <path d="M 16 64 A 48 19 0 0 1 112 64" fill="none" stroke="#3b82f6" stroke-width="6" stroke-opacity="0.44" stroke-linecap="round"/>
+          </g>
+          <circle cx="64" cy="64" r="36" fill="url(#hdrPlanetGlow)"/>
+          <circle cx="64" cy="64" r="21" fill="url(#hdrPlanetGrad)"/>
+          <g transform="rotate(-32 64 64)">
+            <path d="M 16 64 A 48 19 0 0 0 112 64" fill="none" stroke="#3b82f6" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"/>
+            <path d="M 16 64 A 48 19 0 0 0 112 64" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="112" cy="64" r="9.5" fill="url(#hdrSatGrad)"/>
+          </g>
         </svg>
       </div>
       <span>Orbit</span>
