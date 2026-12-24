@@ -2084,9 +2084,16 @@
       .main-nav-tabs .icon-tab {
         flex: 1;
         flex-direction: column;
-        padding: 6px 2px;
+        padding: 7px 2px;
         gap: 3px;
         font-size: 10.5px;
+        border-radius: 10px;
+      }
+      .main-nav-tabs .nav-tabs-indicator {
+        border-radius: 10px;
+        background: rgba(37, 99, 235, 0.28);
+        border: 1px solid rgba(96, 165, 250, 0.55);
+        box-shadow: 0 2px 12px rgba(37, 99, 235, 0.28);
       }
       main {
         padding: 12px 12px calc(82px + env(safe-area-inset-bottom));
@@ -5033,15 +5040,24 @@
         navEl.insertBefore(indicator, navEl.firstChild);
         navEl.classList.add('has-indicator');
       }
-      if (!activeBtn || navEl.offsetParent === null) {
+      if (!activeBtn) {
         setStyleIfChanged(indicator, 'opacity', '0');
         return;
       }
+      // Usa getBoundingClientRect() porque position: fixed (mobile) tem offsetParent === null
+      const navRect = navEl.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      if (navRect.width === 0 || navRect.height === 0 || btnRect.width === 0) {
+        setStyleIfChanged(indicator, 'opacity', '0');
+        return;
+      }
+      const x = Math.round(btnRect.left - navRect.left - navEl.clientLeft);
+      const y = Math.round(btnRect.top - navRect.top - navEl.clientTop);
       setStyleIfChanged(indicator, 'opacity', '1');
-      setStyleIfChanged(indicator, 'width', `${activeBtn.offsetWidth}px`);
-      setStyleIfChanged(indicator, 'height', `${activeBtn.offsetHeight}px`);
-      setStyleIfChanged(indicator, 'top', `${activeBtn.offsetTop}px`);
-      setStyleIfChanged(indicator, 'transform', `translate3d(${activeBtn.offsetLeft}px, 0, 0)`);
+      setStyleIfChanged(indicator, 'width', `${Math.round(btnRect.width)}px`);
+      setStyleIfChanged(indicator, 'height', `${Math.round(btnRect.height)}px`);
+      setStyleIfChanged(indicator, 'top', '0px');
+      setStyleIfChanged(indicator, 'transform', `translate3d(${x}px, ${y}px, 0)`);
     }
 
     function syncAllNavIndicators() {
