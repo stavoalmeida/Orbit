@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G-Planner</title>
+  <title>Orbit</title>
   <meta name="theme-color" content="#0d1117" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="G-Planner" />
+  <meta name="apple-mobile-web-app-title" content="Orbit" />
 
   <!-- Favicon SVG & Placeholder para Apple Touch Icon PNG gerado via Canvas -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d1117'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%232b323b' stroke-width='4'/%3E%3Cpath d='M86 44H50C43.37 44 38 49.37 38 56V72C38 78.63 43.37 84 50 84H78C84.63 84 90 78.63 90 72V64H64' fill='none' stroke='%233b82f6' stroke-width='11' stroke-linecap='square'/%3E%3Ccircle cx='90' cy='44' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d1117'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23252c37' stroke-width='4'/%3E%3Cg transform='rotate(-30 64 64)'%3E%3Cellipse cx='64' cy='64' rx='44' ry='19' fill='none' stroke='%233b82f6' stroke-width='7'/%3E%3Ccircle cx='108' cy='64' r='9' fill='%23f59e0b'/%3E%3C/g%3E%3Ccircle cx='64' cy='64' r='17' fill='%233b82f6'/%3E%3C/svg%3E" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
 
   <script>
@@ -29,25 +29,27 @@
         ctx.lineWidth = 4;
         ctx.strokeRect(10, 10, 160, 160);
 
+        // Anel orbital inclinado em -30° e satélite âmbar sobre a linha
+        ctx.save();
+        ctx.translate(90, 90);
+        ctx.rotate(-Math.PI / 6);
+
         ctx.strokeStyle = '#3b82f6';
-        ctx.lineWidth = 16;
-        ctx.lineCap = 'square';
-        ctx.lineJoin = 'miter';
+        ctx.lineWidth = 9;
         ctx.beginPath();
-        ctx.moveTo(122, 60);
-        ctx.lineTo(68, 60);
-        ctx.lineTo(54, 74);
-        ctx.lineTo(54, 106);
-        ctx.lineTo(68, 120);
-        ctx.lineTo(112, 120);
-        ctx.lineTo(126, 106);
-        ctx.lineTo(126, 90);
-        ctx.lineTo(90, 90);
+        ctx.ellipse(0, 0, 62, 27, 0, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.fillStyle = '#f59e0b';
         ctx.beginPath();
-        ctx.arc(126, 60, 9, 0, Math.PI * 2);
+        ctx.arc(62, 0, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Núcleo central sólido azul
+        ctx.fillStyle = '#3b82f6';
+        ctx.beginPath();
+        ctx.arc(90, 90, 24, 0, Math.PI * 2);
         ctx.fill();
 
         const pngUrl = canvas.toDataURL('image/png');
@@ -221,8 +223,9 @@
       left: 0;
       height: calc(100% - 6px);
       border-radius: 7px;
-      background: var(--bg-elevated);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.22);
       pointer-events: none;
       z-index: 0;
       transform: translate3d(0, 0, 0);
@@ -260,13 +263,19 @@
     }
 
     .tab-btn.active {
-      color: var(--text-primary);
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .tab-btn.active:hover {
+      color: #bfdbfe;
     }
 
     /* Fallback antes do JS posicionar o indicador deslizante */
     .nav-tabs:not(.has-indicator) .tab-btn.active {
-      background: var(--bg-elevated);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
     }
 
     .icon-tab {
@@ -2118,12 +2127,15 @@
   <header>
     <div class="brand">
       <div class="brand-logo">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-          <path d="M18 6H8C5.79 6 4 7.79 4 10V14C4 16.21 5.79 18 8 18H16C18.21 18 20 16.21 20 14V12H12" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="square"/>
-          <circle cx="19.5" cy="6" r="2" fill="#f59e0b"/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <g transform="rotate(-30 12 12)">
+            <ellipse cx="12" cy="12" rx="9.2" ry="4.1" stroke="#3b82f6" stroke-width="1.8" />
+            <circle cx="21.2" cy="12" r="1.9" fill="#f59e0b" />
+          </g>
+          <circle cx="12" cy="12" r="3.4" fill="#3b82f6" />
         </svg>
       </div>
-      <span>G-Planner</span>
+      <span>Orbit</span>
     </div>
 
     <!-- 4 Abas Principais -->
@@ -2373,6 +2385,17 @@
           </div>
           <button class="btn btn-gold" style="width:100%;" id="gerarIdeiaBtn">Sortear Ação</button>
           <div class="idea-output" id="boxSugestao"></div>
+        </div>
+
+        <!-- Pausa Rápida Offline (Alternativa ao Scroll) -->
+        <div class="panel-card" style="grid-column: 1 / -1;">
+          <div class="panel-header">
+            <span class="panel-label">Em vez de Reels</span>
+            <span class="explore-badge" style="margin-bottom:0; background:rgba(16, 185, 129, 0.14); color:#34d399;">2–15 min · sem redes</span>
+          </div>
+          <p class="spotlight-desc" style="margin-bottom:12px;">Ações rápidas para preencher o tédio sem cair no scroll infinito.</p>
+          <button class="btn btn-primary" style="width:100%;" id="gerarPausaBtn">Sortear Pausa</button>
+          <div class="idea-output" id="boxPausaOffline" style="border-left-color: var(--success);"></div>
         </div>
       </div>
     </section>
@@ -2724,6 +2747,33 @@
         "Organizar cabos, bancada ou arquivos digitais pendentes."
       ]
     };
+
+    const ACOES_SEM_REELS = [
+      "Beber um copo cheio de água e ficar 2 minutos longe da tela.",
+      "Fazer uma série rápida de alongamento de pescoço, ombros e costas (3 min).",
+      "Ler 5 páginas de um livro físico ou artigo longo salvo fora das redes.",
+      "Arrumar apenas um canto da mesa, gaveta ou mochila.",
+      "Ouvir uma música inteira de olhos fechados, sem fazer mais nada.",
+      "Olhar pela janela ou varanda por 5 minutos focando no horizonte.",
+      "Preparar um café, chá ou lanche simples com calma.",
+      "Fazer 10 respirações profundas (4s inspirando, 4s segurando, 6s soltando).",
+      "Escrever 3 linhas no papel sobre o que está passando pela sua cabeça.",
+      "Fazer um rabisco ou esboço rápido de qualquer objeto que estiver na sua frente (5 min).",
+      "Jogar uma partida rápida de xadrez, sudoku, palavras cruzadas ou campo minado.",
+      "Limpar a tela do celular, o teclado ou os óculos.",
+      "Dar uma volta rápida pela casa ou pelo quarteirão sem fones de ouvido (10 min).",
+      "Fazer 15 polichinelos, flexões ou agachamentos para despertar o corpo.",
+      "Organizar 10 fotos antigas da galeria ou limpar capturas de tela inúteis.",
+      "Ler uma página aleatória da Wikipédia sobre um assunto que você não conhece.",
+      "Regar as plantas ou conferir se algo no quarto precisa de cuidado rápido.",
+      "Lavar a louça acumulada da pia ou guardar os objetos fora do lugar.",
+      "Praticar 5 minutos de um hobby manual, instrumento ou treino leve.",
+      "Enviar uma mensagem direta para um amigo ou familiar (sem abrir feed).",
+      "Escrever no papel uma tarefa pequena que você vem adiando e resolvê-la em 5 min.",
+      "Trocar a fronha, esticar a cama ou arejar o quarto.",
+      "Anotar 3 ideias soltas de projetos, viagens ou coisas que quer testar no mês.",
+      "Deitar no chão ou sofá em silêncio total por 5 minutos para descansar a mente."
+    ];
 
     function mergeById(localArr, cloudArr, deletedSet) {
       const map = new Map();
@@ -4730,6 +4780,20 @@
       box.style.display = 'block';
     };
 
+    let ultimoIndicePausa = -1;
+    document.getElementById('gerarPausaBtn').onclick = () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * ACOES_SEM_REELS.length);
+      } while (idx === ultimoIndicePausa && ACOES_SEM_REELS.length > 1);
+      ultimoIndicePausa = idx;
+      const box = document.getElementById('boxPausaOffline');
+      box.textContent = ACOES_SEM_REELS[idx];
+      box.style.display = 'none';
+      void box.offsetWidth;
+      box.style.display = 'block';
+    };
+
     // Compromissos Modal Listeners
     document.getElementById('newEventBtn').onclick = () => openEventModal();
     document.getElementById('eventRepeat').onchange = updateRepeatUI;
@@ -4883,7 +4947,7 @@
         try {
           const imported = JSON.parse(evt.target.result);
           if (!Array.isArray(imported.events) || !Array.isArray(imported.tasks)) {
-            showToast('Arquivo JSON fora do formato do G-Planner.');
+            showToast('Arquivo JSON fora do formato do Orbit.');
             return;
           }
           const ok = confirm(
